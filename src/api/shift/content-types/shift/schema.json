@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shifts",
+  "info": {
+    "singularName": "shift",
+    "pluralName": "shifts",
+    "displayName": "Shift"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Department": {
+      "type": "enumeration",
+      "enum": [
+        "ICU",
+        "Emergency",
+        "Med_Surg"
+      ]
+    },
+    "ShiftType": {
+      "type": "enumeration",
+      "enum": [
+        "Day",
+        "Evening",
+        "Night",
+        "Weekend"
+      ]
+    },
+    "StartTime": {
+      "type": "datetime"
+    },
+    "EndTime": {
+      "type": "datetime"
+    },
+    "AssignedStaff": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "shifts"
+    }
+  }
+}
