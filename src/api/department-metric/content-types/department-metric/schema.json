@@ -4,28 +4,17 @@
   "info": {
     "singularName": "department-metric",
     "pluralName": "department-metrics",
-    "displayName": "Department_Metric"
+    "displayName": "Department_ICU"
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
-    "Department_Name": {
-      "type": "enumeration",
-      "enum": [
-        "ICU",
-        "Emergency",
-        "Med_Surg"
-      ]
-    },
     "ActiveBeds": {
       "type": "integer"
     },
     "TotalBeds": {
-      "type": "integer"
-    },
-    "WaitingCount": {
       "type": "integer"
     },
     "Situation": {

@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "department_emergencies",
+  "info": {
+    "singularName": "department-emergency",
+    "pluralName": "department-emergencies",
+    "displayName": "Department_Emergency"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Department_Name": {
+      "type": "string"
+    },
+    "WaitingCount": {
+      "type": "integer"
+    },
+    "Situation": {
+      "type": "enumeration",
+      "enum": [
+        "stable",
+        "High Vol",
+        "Optimal"
+      ]
+    }
+  }
+}

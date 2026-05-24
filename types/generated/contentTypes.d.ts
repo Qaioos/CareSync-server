@@ -440,11 +440,74 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiDepartmentEmergencyDepartmentEmergency
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'department_emergencies';
+  info: {
+    displayName: 'Department_Emergency';
+    pluralName: 'department-emergencies';
+    singularName: 'department-emergency';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Department_Name: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::department-emergency.department-emergency'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Situation: Schema.Attribute.Enumeration<['stable', 'High Vol', 'Optimal']>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    WaitingCount: Schema.Attribute.Integer;
+  };
+}
+
+export interface ApiDepartmentMedSurgDepartmentMedSurg
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'department_med_surgs';
+  info: {
+    displayName: 'Department_Med/Surg';
+    pluralName: 'department-med-surgs';
+    singularName: 'department-med-surg';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    ActiveBeds: Schema.Attribute.Integer;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Department_Name: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::department-med-surg.department-med-surg'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Situation: Schema.Attribute.Enumeration<['Stable', 'High vol', 'Optimal']>;
+    TotalBeds: Schema.Attribute.Integer;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiDepartmentMetricDepartmentMetric
   extends Struct.CollectionTypeSchema {
   collectionName: 'department_metrics';
   info: {
-    displayName: 'Department_Metric';
+    displayName: 'Department_ICU';
     pluralName: 'department-metrics';
     singularName: 'department-metric';
   };
@@ -456,9 +519,6 @@ export interface ApiDepartmentMetricDepartmentMetric
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    Department_Name: Schema.Attribute.Enumeration<
-      ['ICU', 'Emergency', 'Med_Surg']
-    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -471,7 +531,6 @@ export interface ApiDepartmentMetricDepartmentMetric
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    WaitingCount: Schema.Attribute.Integer;
   };
 }
 
@@ -1100,6 +1159,8 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::department-emergency.department-emergency': ApiDepartmentEmergencyDepartmentEmergency;
+      'api::department-med-surg.department-med-surg': ApiDepartmentMedSurgDepartmentMedSurg;
       'api::department-metric.department-metric': ApiDepartmentMetricDepartmentMetric;
       'api::request.request': ApiRequestRequest;
       'api::shift.shift': ApiShiftShift;
